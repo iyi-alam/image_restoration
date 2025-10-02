@@ -40,6 +40,7 @@ from tqdm import tqdm
 from warmup_scheduler import GradualWarmupScheduler
 from torch.optim.lr_scheduler import StepLR
 from timm.utils import NativeScaler
+import models.uformer_base as model
 
 # from utils.loader import  get_training_data,get_validation_data
 
@@ -63,7 +64,7 @@ torch.manual_seed(1234)
 torch.cuda.manual_seed_all(1234)
 
 ######### Model ###########
-model_restoration = utils.get_arch(opt)
+model_restoration = model.Uformer(num_layers = [1, 2, 8, 8, 2, 8, 8, 2, 1])
 
 with open(logname,'a') as f:
     f.write(str(opt)+'\n')

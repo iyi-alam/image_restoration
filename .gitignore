@@ -1,0 +1,6 @@
+# Ignore some folder
+outputs/
+scripts/
+
+# ignore some file types
+__pycache__/

@@ -1,6 +1,7 @@
 import torch
 import torch.nn as nn
 import os
+import sys
 from collections import OrderedDict
 
 def freeze(model):
@@ -57,30 +58,32 @@ def load_optim(optimizer, weights):
     for p in optimizer.param_groups: lr = p['lr']
     return lr
 
-def get_arch(opt):
-    from model import Uformer, UNet
+# def get_arch(opt):
+#     model_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "../"))
+#     print("model_path: ", model_path)
+#     from models.uformer_improved import Uformer
 
-    arch = opt.arch
+#     arch = opt.arch
 
-    print('You choose '+arch+'...')
-    if arch == 'UNet':
-        model_restoration = UNet(dim=opt.embed_dim)
-    elif arch == 'Uformer':
-        model_restoration = Uformer(img_size=opt.train_ps,embed_dim=opt.embed_dim,win_size=8,token_projection='linear',token_mlp='leff',modulator=True)
-    elif arch == 'Uformer_T':
-        model_restoration = Uformer(img_size=opt.train_ps,embed_dim=16,win_size=8,token_projection='linear',token_mlp='leff',modulator=True)
-    elif arch == 'Uformer_S':
-        model_restoration = Uformer(img_size=opt.train_ps,embed_dim=32,win_size=8,token_projection='linear',token_mlp='leff',modulator=True)
-    elif arch == 'Uformer_S_noshift':
-        model_restoration = Uformer(img_size=opt.train_ps,embed_dim=32,win_size=8,token_projection='linear',token_mlp='leff',modulator=True,
-            shift_flag=False)
-    elif arch == 'Uformer_B_fastleff':
-        model_restoration = Uformer(img_size=opt.train_ps,embed_dim=32,win_size=8,token_projection='linear',token_mlp='fastleff',
-            depths=[1, 2, 8, 8, 2, 8, 8, 2, 1],modulator=True)  
-    elif arch == 'Uformer_B':
-        model_restoration = Uformer(img_size=opt.train_ps,embed_dim=32,win_size=8,token_projection='linear',token_mlp='leff',
-            depths=[1, 2, 8, 8, 2, 8, 8, 2, 1],modulator=True,dd_in=opt.dd_in)  
-    else:
-        raise Exception("Arch error!")
+#     print('You choose '+arch+'...')
+#     if arch == 'UNet':
+#         model_restoration = Uformer(img_size=opt.train_ps,embed_dim=opt.embed_dim,win_size=8,token_projection='linear',token_mlp='leff',modulator=True)
+#     elif arch == 'Uformer':
+#         model_restoration = Uformer(img_size=opt.train_ps,embed_dim=opt.embed_dim,win_size=8,token_projection='linear',token_mlp='leff',modulator=True)
+#     elif arch == 'Uformer_T':
+#         model_restoration = Uformer(img_size=opt.train_ps,embed_dim=16,win_size=8,token_projection='linear',token_mlp='leff',modulator=True)
+#     elif arch == 'Uformer_S':
+#         model_restoration = Uformer(img_size=opt.train_ps,embed_dim=32,win_size=8,token_projection='linear',token_mlp='leff',modulator=True)
+#     elif arch == 'Uformer_S_noshift':
+#         model_restoration = Uformer(img_size=opt.train_ps,embed_dim=32,win_size=8,token_projection='linear',token_mlp='leff',modulator=True,
+#             shift_flag=False)
+#     elif arch == 'Uformer_B_fastleff':
+#         model_restoration = Uformer(img_size=opt.train_ps,embed_dim=32,win_size=8,token_projection='linear',token_mlp='fastleff',
+#             depths=[1, 2, 8, 8, 2, 8, 8, 2, 1],modulator=True)  
+#     elif arch == 'Uformer_B':
+#         model_restoration = Uformer(img_size=opt.train_ps,embed_dim=32,win_size=8,token_projection='linear',token_mlp='leff',
+#             depths=[1, 2, 8, 8, 2, 8, 8, 2, 1],modulator=True,dd_in=opt.dd_in)  
+#     else:
+#         raise Exception("Arch error!")
 
-    return model_restoration
+#     return model_restoration

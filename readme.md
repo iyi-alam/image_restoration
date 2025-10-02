@@ -58,4 +58,24 @@ You can add extra arguments for resuming the training from a given checkpoint by
 ```
 
 ### Train on SIDD
-Command to be added.
+To train on SIDD, we divide the images into patches and then feed the patches independently. To generate patches for SIDD you can use the command - 
+```bash
+python3 generate_patches_SIDD.py --src_dir path/to/SIDD/train --tar_dir path/to/SIDD_patches/train
+```
+Now this patch image data will be used for trainig. Use the following command the train the denoising model
+```bash
+python /train/train_denoise.py  --arch Uformer_B --batch_size 4 --gpu 0 --train_ps 128 --train_dir datasets/denoising/sidd/train --env _0706 --val_dir datasets/denoising/SIDD/val --dataset sidd --nepoch 1
+```
+
+### Test on GoPro
+```bash
+python test/test_gopro_hide.py --input_dir ../datasets/deblurring/GoPro/test/ --result_dir ./results/deblurring/GoPro/Uformer_B/ --weights ./logs/motiondeblur/GoPro/Uformer_B/models/model_best.pth
+```
+
+### Test on SIDD
+```bash
+python test/test_sidd.py \
+ --input_dir datasets/denoising/SIDD/val --gpus '7' \
+ --result_dir results/denoising/sidd_trial/ \
+ --weights AIP_Project_Results/denoising/sidd/Uformer_B_0706/models/model_best.pth
+``` 
